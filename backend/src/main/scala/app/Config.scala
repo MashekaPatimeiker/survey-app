@@ -16,7 +16,7 @@ object Config:
 
   def load: Config = Config(
     port         = env("PORT", "8080").toInt,
-    dbUrl        = env("DB_URL", "jdbc:postgresql://localhost:5432/survey"),
+    dbUrl        = env("DB_URL", "jdbc:postgresql://172.23.48.1:5432/survey"),
     dbUser       = env("DB_USER", "survey"),
     dbPassword   = env("DB_PASSWORD", "survey"),
     jwtSecret    = env("JWT_SECRET", "dev-secret-change-me-please-0123456789"),
