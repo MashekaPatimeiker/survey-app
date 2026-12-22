@@ -2,8 +2,11 @@ package app
 
 import at.favre.lib.crypto.bcrypt.BCrypt
 import pdi.jwt.{JwtAlgorithm, JwtCirce, JwtClaim}
+import java.time.Clock
 
 class Auth(secret: String):
+  given Clock = Clock.systemUTC()
+
   def hash(password: String): String =
     BCrypt.withDefaults().hashToString(12, password.toCharArray)
 
