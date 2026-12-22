@@ -1,7 +1,6 @@
 import { api, ApiError } from './api'
 import type { AnswerIn } from './types'
 
-// Очередь ответов в IndexedDB: если сети нет, ответ сохраняется и уходит на сервер позже.
 const DB_NAME = 'survey-offline'
 const STORE = 'queue'
 
@@ -34,7 +33,6 @@ function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T
 export const enqueue = (slug: string, answers: AnswerIn[]) => tx('readwrite', (s) => s.add({ slug, answers } as Item))
 export const pending = () => tx<Item[]>('readonly', (s) => s.getAll())
 
-/** Отправляет накопленные ответы. Возвращает число доставленных. */
 export async function flushQueue(): Promise<number> {
   let sent = 0
   for (const item of await pending()) {

@@ -1,4 +1,3 @@
-/// <reference lib="webworker" />
 import { clientsClaim } from 'workbox-core'
 import { precacheAndRoute, cleanupOutdatedCaches, createHandlerBoundToURL } from 'workbox-precaching'
 import { registerRoute, NavigationRoute } from 'workbox-routing'
@@ -10,20 +9,16 @@ declare let self: ServiceWorkerGlobalScope & {
 self.skipWaiting()
 clientsClaim()
 
-// App Shell: все файлы сборки кэшируются при установке
 precacheAndRoute(self.__WB_MANIFEST)
 cleanupOutdatedCaches()
 
-// SPA-навигация работает без сети
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/api\//] }))
 
-// Публичные опросы: сначала сеть, при её отсутствии — последняя копия из кэша
 registerRoute(
   ({ url, request }) => request.method === 'GET' && url.pathname.startsWith('/api/public/surveys/'),
   new NetworkFirst({ cacheName: 'public-surveys', networkTimeoutSeconds: 4 })
 )
 
-// Web Push
 self.addEventListener('push', (event) => {
   let data: { title?: string; body?: string; url?: string } = {}
   try {

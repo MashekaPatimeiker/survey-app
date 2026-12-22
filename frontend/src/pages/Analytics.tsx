@@ -40,7 +40,6 @@ export default function AnalyticsPage() {
     api.get<Analytics>(`/api/surveys/${id}/analytics`).then(setData).catch((e) => setError(e.message))
   }, [id])
 
-  // «живые» результаты: обновляем раз в 5 секунд
   useEffect(() => {
     load()
     const t = setInterval(load, 5000)

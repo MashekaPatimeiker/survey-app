@@ -6,8 +6,6 @@ import type { Survey } from '../types'
 
 const statusLabel = { draft: 'Черновик', published: 'Опубликован', closed: 'Закрыт' }
 
-// Базовый адрес для ссылок. По умолчанию — адрес, по которому открыт сайт.
-// Чтобы ссылки открывались у других людей, задайте VITE_PUBLIC_URL (см. README).
 const PUBLIC_URL = ((import.meta.env.VITE_PUBLIC_URL as string | undefined) || location.origin).replace(/\/$/, '')
 const linkOf = (slug: string) => `${PUBLIC_URL}/s/${slug}`
 
@@ -16,7 +14,6 @@ async function copyText(text: string) {
         await navigator.clipboard.writeText(text)
         return
     }
-    // запасной способ для http по IP в локальной сети, где clipboard API недоступен
     const ta = document.createElement('textarea')
     ta.value = text
     ta.style.position = 'fixed'

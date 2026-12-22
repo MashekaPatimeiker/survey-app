@@ -54,5 +54,4 @@ export const api = {
   blob: async (path: string) => (await request('GET', path)).blob()
 }
 
-/** Сетевая ошибка (нет соединения), а не ответ сервера. */
 export const isNetworkError = (e: unknown) => !(e instanceof ApiError)
