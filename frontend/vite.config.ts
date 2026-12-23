@@ -2,14 +2,14 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const proxy = { '/api': 'http://172.23.48.1:8080' }
+const proxy = { '/api': 'http://localhost:8080' }
 
 export default defineConfig({
   plugins: [
     react(),
     VitePWA({
       strategies: 'injectManifest', // свой Service Worker: src/sw.ts
-      srcDir: 'src',
+      srcDir: 'src/pwa',
       filename: 'sw.ts',
       registerType: 'autoUpdate',
       manifest: {
@@ -33,6 +33,6 @@ export default defineConfig({
       }
     })
   ],
-  server: { port: 5173, proxy },
-  preview: { port: 5173, proxy }
+  server: { port: 5173, proxy, allowedHosts: true },
+  preview: { port: 5173, proxy, allowedHosts: true }
 })
