@@ -1,6 +1,7 @@
 import { Navigate, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthContext'
 
+/** Каркас для страниц владельца: шапка + контент. Без входа перенаправляет на /login. */
 export default function Shell() {
   const { token, email, logout } = useAuth()
   if (!token) return <Navigate to="/login" replace />

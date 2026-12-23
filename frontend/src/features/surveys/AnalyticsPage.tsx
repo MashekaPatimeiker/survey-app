@@ -9,22 +9,22 @@ const mono = 'JetBrains Mono Variable, monospace'
 
 function palette(light: boolean) {
   return {
-    ink: light ? '#161a33' : '#eef0ff',
-    accent: light ? '#5b3df5' : '#c6ff3d',
-    dotBg: light ? '#ffffff' : '#07070f',
-    grid: light ? 'rgba(30,30,90,.10)' : 'rgba(255,255,255,.07)',
-    tick: { fill: light ? '#5b6288' : '#8b92b8', fontSize: 12, fontFamily: mono },
-    axis: { stroke: light ? 'rgba(30,30,90,.22)' : 'rgba(255,255,255,.12)' },
+    ink: light ? '#142629' : '#eaf4f2',
+    accent: light ? '#0f766e' : '#2dd4bf',
+    dotBg: light ? '#ffffff' : '#08161b',
+    grid: light ? 'rgba(16,48,52,.10)' : 'rgba(255,255,255,.07)',
+    tick: { fill: light ? '#587074' : '#8ea8ab', fontSize: 12, fontFamily: mono },
+    axis: { stroke: light ? 'rgba(16,48,52,.22)' : 'rgba(255,255,255,.12)' },
     tip: {
       contentStyle: {
-        background: light ? 'rgba(255,255,255,.96)' : 'rgba(12,12,24,.92)',
-        border: `1px solid ${light ? 'rgba(30,30,90,.16)' : 'rgba(255,255,255,.14)'}`,
+        background: light ? 'rgba(255,255,255,.96)' : 'rgba(8,22,27,.94)',
+        border: `1px solid ${light ? 'rgba(16,48,52,.16)' : 'rgba(255,255,255,.14)'}`,
         borderRadius: 12,
-        color: light ? '#161a33' : '#eef0ff',
+        color: light ? '#142629' : '#eaf4f2',
         fontFamily: mono,
         fontSize: 12
       },
-      cursor: { fill: 'rgba(124,92,255,.12)' }
+      cursor: { fill: 'rgba(45,212,191,.12)' }
     }
   }
 }
@@ -32,12 +32,12 @@ function palette(light: boolean) {
 const Defs = ({ light }: { light: boolean }) => (
   <defs>
     <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stopColor="#7c5cff" />
-      <stop offset="100%" stopColor={light ? '#27b5e1' : '#c6ff3d'} />
+      <stop offset="0%" stopColor="#2dd4bf" />
+      <stop offset="100%" stopColor={light ? '#f59e0b' : '#ffb547'} />
     </linearGradient>
     <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stopColor="#27e1ff" />
-      <stop offset="100%" stopColor="#ff4fa3" />
+      <stop offset="0%" stopColor="#7cc4ff" />
+      <stop offset="100%" stopColor="#ff7a59" />
     </linearGradient>
   </defs>
 )
@@ -96,7 +96,7 @@ export default function AnalyticsPage() {
               <YAxis allowDecimals={false} tick={c.tick} {...c.axis} />
               <Tooltip {...c.tip} />
               <Line type="monotone" dataKey="count" name="Ответов" stroke="url(#lineGrad)" strokeWidth={3}
-                dot={{ r: 4, fill: c.dotBg, stroke: '#27e1ff', strokeWidth: 2 }} activeDot={{ r: 7, fill: c.accent }} />
+                dot={{ r: 4, fill: c.dotBg, stroke: '#7cc4ff', strokeWidth: 2 }} activeDot={{ r: 7, fill: c.accent }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

@@ -16,7 +16,7 @@ function isDark(t: Theme) {
 export function applyTheme(t: Theme) {
   const dark = isDark(t)
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#07070f' : '#f3f4fb')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#08161b' : '#f4f1ea')
   listeners.forEach((l) => l())
 }
 
